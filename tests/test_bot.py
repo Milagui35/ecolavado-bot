@@ -142,6 +142,12 @@ class TestFlujo(Base):
         self.assertNotIn("Fecha y hora actual", sistema[0]["text"])
         self.assertIn("Fecha y hora actual", sistema[1]["text"])
 
+    def test_regla_especial_dry_clean_y_planchado(self):
+        for flag in (True, False):
+            p = prompt.construir_prompt(flag)
+            self.assertIn("DRY CLEAN Y PLANCHADO (REGLA ESPECIAL", p)
+            self.assertIn("+504 3227-5543", p.split("REGLA ESPECIAL")[1][:1500])
+
     def test_bloqueado(self):
         bot.set_usuario("u1", bloqueado=1)
         bot.procesar_evento(self.evento())
