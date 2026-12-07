@@ -148,6 +148,11 @@ class TestFlujo(Base):
             self.assertIn("DRY CLEAN Y PLANCHADO (REGLA ESPECIAL", p)
             self.assertIn("+504 3227-5543", p.split("REGLA ESPECIAL")[1][:1500])
 
+    def test_formato_ordenado(self):
+        p = prompt.construir_prompt(True)
+        self.assertIn("FORMATO ORDENADO", p)
+        self.assertIn("UN solo mensaje", p)
+
     def test_bloqueado(self):
         bot.set_usuario("u1", bloqueado=1)
         bot.procesar_evento(self.evento())
